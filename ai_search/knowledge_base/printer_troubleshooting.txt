@@ -1,0 +1,28 @@
+
+CAMPUSFIX KNOWLEDGE BASE
+
+Document: Campus Printer Troubleshooting
+
+Category: IT Support
+
+Problem:
+Print jobs do not come out of the library or computer-lab printer, or the printer shows as offline.
+
+Possible Causes:
+1. The print job was sent to the wrong printer.
+2. The printer is out of paper or toner, or has a paper jam.
+3. Your printing credit balance is too low.
+4. The printer has lost its network connection.
+
+Troubleshooting Steps:
+1. Check the printer name shown in the print dialog matches the printer in front of you.
+2. Look at the printer display for paper, toner or jam messages.
+3. Check your printing credit balance on the student portal.
+4. Cancel stuck jobs from the print queue on your device and send the document again.
+5. Try a different printer on the same floor.
+
+Escalation:
+If the printer still shows offline or an error code stays on screen, report it through CampusFix IT Support.
+
+Important:
+Do not open the printer casing or pull out jammed paper from the fuser area, which can be hot.

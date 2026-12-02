@@ -1,0 +1,28 @@
+
+CAMPUSFIX KNOWLEDGE BASE
+
+Document: Student Account and Portal Login Problems
+
+Category: IT Support
+
+Problem:
+You cannot log in to the student portal, the learning platform, campus computers or your university email.
+
+Possible Causes:
+1. The password was typed incorrectly or Caps Lock is on.
+2. The password has expired.
+3. The account is locked after too many failed attempts.
+4. Two-factor authentication codes are not arriving.
+
+Troubleshooting Steps:
+1. Check Caps Lock and type your password carefully.
+2. Use the official password reset page on the university website.
+3. If your account is locked, wait 15 minutes before trying again.
+4. Make sure the time on your phone is set automatically for authenticator codes.
+5. Try another browser or clear the browser cache.
+
+Escalation:
+If you still cannot log in, report it through CampusFix IT Support. Say which system you are trying to use, but never include your password.
+
+Important:
+University staff will never ask for your password.

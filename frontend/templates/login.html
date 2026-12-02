@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth %}
+<div class="auth-split">
+  {% include "_auth_hero.html" %}
+  <section class="auth-side">
+    <p class="auth-motto">Report <i></i> Resolve <i></i> Improve</p>
+    <div class="auth-card glass">
+      <div class="brand big">
+        <img class="brand-mark" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="56" height="56">
+        <span>Mendly</span>
+      </div>
+      <p class="tagline">Spot it. Report it. <em>Mend it.</em></p>
+      <div class="auth-title">
+        <h2>Welcome Back <span aria-hidden="true">👋</span></h2>
+        <p class="muted">Sign in to continue to Mendly</p>
+      </div>
+      {% include "_flash.html" %}
+      <form method="post" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Email
+          <span class="field">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+            <input class="neu-in" type="email" name="email" value="{{ email }}" required maxlength="254" autocomplete="username" autofocus placeholder="Enter your email address">
+          </span>
+        </label>
+        <label>Password
+          <span class="field">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+            <input class="neu-in" type="password" name="password" required maxlength="200" autocomplete="current-password" placeholder="Enter your password">
+          </span>
+        </label>
+        <button class="btn btn-primary btn-block">Sign in
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <p class="auth-alt">New student? <a href="{{ url_for('register') }}">Create an account <span aria-hidden="true">→</span></a></p>
+      <details class="demo">
+        <summary>Demo accounts</summary>
+        <p>Password for all: <code>mendly-demo-123</code> (unless changed in <code>.env</code>)</p>
+        <ul>
+          <li><code>aisha@campus.edu</code>: student</li>
+          <li><code>ravi@campus.edu</code>: staff</li>
+          <li><code>admin@campus.edu</code>: staff + admin</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</div>
+{% endblock %}

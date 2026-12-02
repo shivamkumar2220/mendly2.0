@@ -1,0 +1,5 @@
+# Optional, for local / Docker runs: MiniLM semantic search + FAISS (from CampusFix).
+# Too big for Vercel's serverless limit, so it's kept out of requirements.txt.
+-r requirements.txt
+sentence-transformers>=3.0
+faiss-cpu>=1.8

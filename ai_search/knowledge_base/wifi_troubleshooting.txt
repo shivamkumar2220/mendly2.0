@@ -1,0 +1,29 @@
+
+CAMPUSFIX KNOWLEDGE BASE
+
+Document: Campus Wi-Fi Troubleshooting
+
+Category: IT Support
+
+Problem:
+Students are unable to connect to the university Wi-Fi network.
+
+Possible Causes:
+1. Wi-Fi is disabled on the student's device.
+2. Incorrect Wi-Fi login credentials.
+3. The device has saved an outdated network configuration.
+4. The campus access point may be experiencing technical problems.
+
+Troubleshooting Steps:
+1. Make sure Wi-Fi is enabled on your device.
+2. Check that you are connecting to the official campus Wi-Fi network.
+3. Verify your university login credentials.
+4. Disconnect from the network and reconnect.
+5. Forget the saved campus Wi-Fi network and connect again.
+6. Restart your device and try connecting again.
+
+Escalation:
+If the problem continues after following these steps, report the issue through CampusFix IT Support.
+
+Important:
+Do not share your university password with anyone.

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Report a problem{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">New report</p>
+    <h1>What's broken?</h1>
+  </div>
+</header>
+
+<div class="form-grid">
+  <form method="post" class="panel glass stack" id="report-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label>Short title
+      <input class="neu-in" name="title" value="{{ form.get('title', '') }}" required minlength="5" maxlength="120"
+             placeholder="e.g. Projector in room 204 won't turn on">
+    </label>
+
+    <div class="two">
+      <label>Building
+        <select class="neu-in" name="building_id" id="building" required>
+          <option value="">Choose…</option>
+          {% for b in buildings %}
+          <option value="{{ b.id }}" {{ 'selected' if form.get('building_id') == b.id|string }}>{{ b.name }} ({{ b.code }})</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Room or spot
+        <input class="neu-in" name="room" value="{{ form.get('room', '') }}" required maxlength="80" placeholder="e.g. Room 204, 2nd floor">
+      </label>
+    </div>
+
+    <label>What's happening?
+      <textarea class="neu-in" name="description" rows="5" required minlength="10" maxlength="2000"
+                placeholder="Describe the problem. What did you see, and when?">{{ form.get('description', '') }}</textarea>
+    </label>
+
+    <fieldset class="impact">
+      <legend>Quick impact check</legend>
+
+      <label>About how many people are affected?
+        <input class="neu-in" type="number" name="people" min="1" max="100000" required value="{{ form.get('people', '1') }}">
+      </label>
+
+      <div class="question">
+        <span>How serious is it?</span>
+        <div class="segmented neu-in">
+          {% for v, label in [('minor','Minor'),('moderate','Moderate'),('severe','Severe')] %}
+          <label><input type="radio" name="severity" value="{{ v }}" required {{ 'checked' if form.get('severity') == v }}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="question">
+        <span>How much does it disrupt classes or study?</span>
+        <div class="segmented neu-in">
+          {% for v, label in [('low','Low'),('medium','Medium'),('high','High')] %}
+          <label><input type="radio" name="disruption" value="{{ v }}" required {{ 'checked' if form.get('disruption') == v }}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="question">
+        <span>How long has it been going on?</span>
+        <select class="neu-in" name="duration_hours" required>
+          <option value="">Choose…</option>
+          {% for hours, label in duration_choices.items() %}
+          <option value="{{ hours }}" {{ 'selected' if form.get('duration_hours') == hours|string }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </fieldset>
+
+    <button class="btn btn-primary">Send report</button>
+  </form>
+
+  <aside class="side-stack">
+    <div class="panel glass" id="similar" hidden>
+      <h2>Already reported here?</h2>
+      <p class="muted small" id="similar-hint">Open issues in this building. Keep typing and we'll match them to your description.</p>
+      <p class="muted small">Same problem? Tap <em>Affects me too</em> instead of filing a new report. It raises the urgency.</p>
+      <ul class="similar-list" id="similar-list"></ul>
+    </div>
+    <a class="panel glass tip-link" href="{{ url_for('quick_fix') }}">
+      <strong>Try a quick fix first →</strong>
+      <span class="muted small">Step-by-step campus guides for Wi-Fi, projectors, printers, leaks and more.</span>
+    </a>
+    <div class="panel glass">
+      <h2>What happens next</h2>
+      <ol class="steps">
+        <li><strong>Auto-sorting.</strong> A small ML model reads your title and description and picks a category.</li>
+        <li><strong>Duplicate check.</strong> Sentence embeddings compare your report with open ones in the same building.</li>
+        <li><strong>Urgency score.</strong> Your impact answers earn points. More points means a more urgent report.</li>
+        <li><strong>Staff queue.</strong> The maintenance team works through reports in urgency order and updates the status.</li>
+      </ol>
+    </div>
+  </aside>
+</div>
+{% endblock %}

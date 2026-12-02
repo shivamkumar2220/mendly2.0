@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set staff = user.role == 'resolver' %}
+
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ 'Maintenance desk' if staff else 'Your reports' }}</p>
+    <h1>{{ 'Campus issues' if staff else 'Hi ' ~ user.name.split(' ')[0] }}</h1>
+    <p class="hero-sub">{{ "Here's what needs attention across campus." if staff else "Let's keep our campus better together." }}</p>
+    {% if not staff %}<a class="btn btn-primary" href="{{ url_for('new_report') }}">+ Report a problem</a>{% endif %}
+  </div>
+  <img class="hero-art" src="{{ url_for('static', filename='campus.svg') }}" alt="" aria-hidden="true">
+</header>
+
+{# ---- KPI tiles ---- #}
+{% set open_n = status_counts.get('Open', 0) %}
+{% set prog_n = status_counts.get('In Progress', 0) %}
+{% set done_n = status_counts.get('Resolved', 0) %}
+{% set total = open_n + prog_n + done_n %}
+<section class="kpis">
+  <div class="kpi glass kpi-open">
+    <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5v.5"/></svg></span>
+    <div class="kpi-body"><span class="kpi-label">Open</span><span class="kpi-value">{{ open_n }}</span>
+    <span class="kpi-sub">waiting for staff</span></div></div>
+  <div class="kpi glass kpi-progress">
+    <span class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 8v4l2.5 2"/></svg></span>
+    <div class="kpi-body"><span class="kpi-label">In progress</span><span class="kpi-value">{{ prog_n }}</span>
+    <span class="kpi-sub">being worked on</span></div></div>
+  <div class="kpi glass kpi-done">
+    <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span>
+    <div class="kpi-body"><span class="kpi-label">Resolved</span><span class="kpi-value">{{ done_n }}</span>
+    <span class="kpi-sub">{{ ((done_n / total * 100) | round | int) if total else 0 }}% of all reports</span></div></div>
+  <div class="kpi glass kpi-alert">
+    <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.3"/></svg></span>
+    <div class="kpi-body"><span class="kpi-label">Critical, unresolved</span>
+    <span class="kpi-value">{{ by_level[0].n }}</span><span class="kpi-sub">need attention first</span></div></div>
+</section>
+
+{# ---- Summary charts (bar widths set by app.js from data-pct; CSP blocks inline styles) ---- #}
+<section class="charts">
+  <div class="panel glass chart-panel">
+    <div class="panel-head">
+      <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>
+      <h2>Unresolved by urgency</h2>
+    </div>
+    {% set lmax = by_level | map(attribute='n') | max %}
+    <ul class="bars">
+      {% for row in by_level %}
+      <li><span class="bar-label"><i class="dot lvl-{{ row.label|lower }}"></i>{{ row.label }}</span>
+        <span class="bar-track neu-in"><span class="bar-fill lvl-{{ row.label|lower }}" data-pct="{{ (row.n / lmax * 100) if lmax else 0 }}"></span></span>
+        <span class="bar-n">{{ row.n }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="panel glass chart-panel">
+    <div class="panel-head">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>
+      <h2>All reports by category</h2>
+    </div>
+    {% set ctotal = by_category | sum(attribute='n') %}
+    <div class="donut-wrap">
+      {# Ring colours are drawn by app.js from the legend dots (CSP forbids inline styles) #}
+      <div class="donut" data-donut="category-legend" role="img" aria-label="{{ ctotal }} reports by category">
+        <div class="donut-hole"><strong>{{ ctotal }}</strong><span>Total</span></div>
+      </div>
+      <ul class="legend" id="category-legend">
+        {% for row in by_category %}
+        <li data-n="{{ row.n }}"><i class="dot"></i><span class="legend-label">{{ row.label }}</span>
+          <span class="legend-n">{{ row.n }}</span>
+          <span class="legend-pct">{{ ((row.n / ctotal * 100) | round | int) if ctotal else 0 }}%</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# ---- Filters (plain GET form, so filtered views can be bookmarked) ---- #}
+<form class="filters glass" method="get">
+  <input class="neu-in grow" type="search" name="q" value="{{ filters.q }}" placeholder="Search title, description, place…" maxlength="100">
+  <select class="neu-in" name="level" aria-label="Urgency">
+    <option value="">Any urgency</option>
+    {% for l in LEVELS %}<option {{ 'selected' if filters.level == l }}>{{ l }}</option>{% endfor %}
+  </select>
+  <select class="neu-in" name="status" aria-label="Status">
+    <option value="">Any status</option>
+    {% for s in STATUSES %}<option {{ 'selected' if filters.status == s }}>{{ s }}</option>{% endfor %}
+  </select>
+  <select class="neu-in" name="category" aria-label="Category">
+    <option value="">Any category</option>
+    {% for c in categories %}<option {{ 'selected' if filters.category == c.name }}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <select class="neu-in" name="building" aria-label="Building">
+    <option value="">Any building</option>
+    {% for b in buildings %}<option value="{{ b.id }}" {{ 'selected' if filters.building == b.id|string }}>{{ b.name }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-ghost">Filter</button>
+  {% if filters.values() | select | list %}<a class="btn btn-link" href="{{ url_for('dashboard') }}">Clear</a>{% endif %}
+</form>
+
+{# ---- The report list: most urgent first, then newest ---- #}
+<section class="panel glass table-panel">
+  <div class="table-head panel-head">
+    <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    <h2>{{ reports|length }} report{{ '' if reports|length == 1 else 's' }}</h2>
+    <span class="small">Sorted by urgency, then newest</span>
+  </div>
+  {% if not reports %}
+    <div class="empty">
+      <p>No reports {{ 'match these filters' if filters.values()|select|list else 'yet' }}.</p>
+      {% if not staff %}<a class="btn btn-primary" href="{{ url_for('new_report') }}">Report a problem</a>{% endif %}
+    </div>
+  {% else %}
+  <div class="table-wrap">
+  <table class="reports">
+    <thead>
+      <tr><th>ID</th><th>Reporter</th><th>Problem</th><th>Category</th><th>Urgency</th>
+          <th>Location</th><th>Date</th><th>Status</th>{% if staff %}<th>Assignee</th>{% endif %}<th><span class="sr-only">Action</span></th></tr>
+    </thead>
+    <tbody>
+    {% for r in reports %}
+      <tr class="row-{{ r.level|lower }}" data-id="{{ r.id }}">
+        <td class="mono" data-label="ID"><a href="{{ url_for('report_detail', rid=r.id) }}">#{{ r.id }}</a></td>
+        <td data-label="Reporter">{{ r.reporter_name }}</td>
+        <td data-label="Problem" class="problem"><div>
+          <a class="title" href="{{ url_for('report_detail', rid=r.id) }}">{{ r.title }}</a>
+          <p class="desc">{{ r.description }}</p>
+          {% if r.metoo_count or r.comment_count %}
+          <span class="meta">{% if r.metoo_count %}+{{ r.metoo_count }} affected too{% endif %}
+            {% if r.comment_count %}· {{ r.comment_count }} comment{{ 's' if r.comment_count > 1 }}{% endif %}</span>
+          {% endif %}
+        </div></td>
+        <td data-label="Category"><span class="chip">{{ r.category }}</span></td>
+        <td data-label="Urgency" class="urgency-cell"><div>
+          {% if staff %}
+            <select class="neu-in pill-select lvl-select lvl-{{ r.level|lower }}" data-field="urgency" aria-label="Urgency for report {{ r.id }}">
+              <option value="auto" {{ 'selected' if not r.urgency_override }}>Auto: {{ r.urgency_level }}</option>
+              {% for l in LEVELS %}<option value="{{ l }}" {{ 'selected' if r.urgency_override == l }}>{{ l }}</option>{% endfor %}
+            </select>
+          {% else %}
+            <span class="badge lvl-{{ r.level|lower }}">{{ r.level }}</span>
+          {% endif %}
+          <span class="score" title="Rule-based score: higher means more urgent">{{ r.urgency_score }} pts{% if r.urgency_override %} · staff set{% endif %}</span>
+        </div></td>
+        <td data-label="Location"><div>{{ r.building }}<br><small class="muted">{{ r.room }}</small></div></td>
+        <td data-label="Date" class="mono small nowrap"><div>{{ r.created_at[:10] }}<br><span class="muted">{{ r.created_at[11:16] }}</span></div></td>
+        <td data-label="Status">
+          {% if staff %}
+            <select class="neu-in pill-select" data-field="status" aria-label="Status for report {{ r.id }}">
+              {% for s in STATUSES %}<option {{ 'selected' if r.status == s }}>{{ s }}</option>{% endfor %}
+            </select>
+          {% else %}
+            <span class="status status-{{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span>
+          {% endif %}
+        </td>
+        {% if staff %}
+        <td data-label="Assignee">
+          <select class="neu-in pill-select" data-field="assignee" aria-label="Assignee for report {{ r.id }}">
+            <option value="">Unassigned</option>
+            {% for p in resolvers %}<option value="{{ p.id }}" {{ 'selected' if r.assignee_id == p.id }}>{{ p.name }}</option>{% endfor %}
+          </select>
+        </td>
+        {% endif %}
+        <td data-label="" class="action-cell"><a class="btn btn-view" href="{{ url_for('report_detail', rid=r.id) }}">View
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Accounts</h1>
+  </div>
+</header>
+
+<div class="form-grid">
+  <section class="panel glass table-panel">
+    <div class="table-wrap">
+    <table class="reports">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Reported</th><th>Open assigned</th><th>Joined</th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td data-label="Name">{{ u.name }}{% if u.is_admin %} <span class="chip small">admin</span>{% endif %}</td>
+          <td data-label="Email" class="mono small">{{ u.email }}</td>
+          <td data-label="Role"><span class="status {{ 'status-in-progress' if u.role == 'resolver' else 'status-open' }}">{{ u.role }}</span></td>
+          <td data-label="Reported" class="mono">{{ u.reported }}</td>
+          <td data-label="Open assigned" class="mono">{{ u.assigned }}</td>
+          <td data-label="Joined" class="mono small">{{ u.created_at|shortdate }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <form method="post" class="panel glass stack">
+    <h2>Create an account</h2>
+    <p class="muted small">The only way to create a staff (resolver) account.</p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Name <input class="neu-in" name="name" required maxlength="80" value="{{ form.get('name', '') }}"></label>
+    <label>Email <input class="neu-in" type="email" name="email" required maxlength="254" value="{{ form.get('email', '') }}"></label>
+    <label>Temporary password <input class="neu-in" type="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password"></label>
+    <label>Role
+      <select class="neu-in" name="role">
+        <option value="resolver">Resolver (staff)</option>
+        <option value="reporter">Reporter (student)</option>
+      </select>
+    </label>
+    <button class="btn btn-primary">Create account</button>
+  </form>
+</div>
+{% endblock %}

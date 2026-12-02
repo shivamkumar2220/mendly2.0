@@ -1,0 +1,28 @@
+
+CAMPUSFIX KNOWLEDGE BASE
+
+Document: Power Cuts, Sockets and Lighting
+
+Category: Maintenance
+
+Problem:
+Sockets have no power, lights flicker or do not turn on, or a socket sparks or smells of burning.
+
+Possible Causes:
+1. A tripped circuit breaker.
+2. A faulty or overloaded extension lead.
+3. A damaged socket or loose wiring.
+4. A blown bulb or failing light fitting.
+
+Troubleshooting Steps:
+1. Check whether other sockets or lights in the room work.
+2. Unplug devices from an extension lead and try the wall socket directly.
+3. Do not daisy-chain extension leads.
+4. If a socket sparks, smells of burning or feels hot, stop using it and do not touch it.
+5. Note the room number and which sockets or lights are affected.
+
+Escalation:
+Report through CampusFix Maintenance. Sparking, burning smells, smoke or exposed wires are emergencies: leave the area and call campus security.
+
+Important:
+Never open sockets, light fittings or the breaker board yourself.

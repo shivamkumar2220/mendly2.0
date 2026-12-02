@@ -1,0 +1,28 @@
+
+CAMPUSFIX KNOWLEDGE BASE
+
+Document: Classroom Projector Troubleshooting
+
+Category: Classroom Equipment
+
+Problem:
+The classroom projector is not displaying the laptop screen.
+
+Possible Causes:
+1. Projector power is disconnected.
+2. Incorrect input source is selected.
+3. HDMI cable is loose or damaged.
+4. Laptop display settings are incorrect.
+
+Troubleshooting Steps:
+1. Check whether the projector is powered on.
+2. Verify that the HDMI cable is connected properly.
+3. Check whether the correct input source is selected.
+4. Restart the projector and laptop.
+5. Check the laptop display settings.
+
+Escalation:
+If the projector still does not work, report the issue through CampusFix.
+
+Important:
+Do not attempt to open or repair the projector yourself.

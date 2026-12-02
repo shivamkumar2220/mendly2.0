@@ -1,0 +1,28 @@
+
+CAMPUSFIX KNOWLEDGE BASE
+
+Document: Faulty Lab Equipment and Fume Hoods
+
+Category: Lab Equipment
+
+Problem:
+A lab instrument such as a microscope, balance, centrifuge, oscilloscope or fume hood is not working properly or is showing an alarm.
+
+Possible Causes:
+1. The instrument is not calibrated or has not warmed up.
+2. A loose power or data cable.
+3. A worn or broken part such as a bulb, probe or seal.
+4. For fume hoods, the sash is too high or the extraction fan has failed.
+
+Troubleshooting Steps:
+1. Stop the experiment safely and switch the instrument off.
+2. Tell the lab technician or instructor on duty straight away.
+3. Check power and cable connections only if it is safe and allowed in your lab rules.
+4. For a fume hood alarm, lower the sash, close chemical containers and move away from the hood.
+5. Put a "Do not use" note on the instrument with the date and the problem.
+
+Escalation:
+Report the fault through CampusFix Lab Equipment with the instrument name and bench number. Chemical spills, gas smells or fume hood failures with open chemicals must be reported to the lab supervisor immediately.
+
+Important:
+Never try to repair lab equipment yourself or bypass a safety alarm.

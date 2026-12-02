@@ -1,0 +1,314 @@
+text,category
+Wi-Fi keeps dropping in the library every few minutes,IT
+Cannot connect to campus wifi from my laptop,IT
+The eduroam network is not showing up in hostel block C,IT
+Internet is extremely slow in the reading room,IT
+WiFi signal is very weak on the third floor of the science building,IT
+My student portal login says invalid password even after reset,IT
+Unable to log in to the learning management system,IT
+The library computers will not boot past the login screen,IT
+Lab PC number 14 shows a blue screen error,IT
+Printer in the computer centre is offline and jobs are stuck in the queue,IT
+Cannot print from my laptop to the library printer,IT
+The network port in my room has no connection,IT
+Ethernet cable socket in the study room is dead,IT
+Email account locked after too many attempts,IT
+Microsoft Office says the licence has expired on lab machines,IT
+MATLAB will not launch on the engineering lab computers,IT
+The VPN refuses to connect from off campus,IT
+Campus app crashes whenever I open my timetable,IT
+Wi-Fi asks me to log in again every ten minutes,IT
+No internet access in the cafeteria since morning,IT
+The exam portal is timing out while uploading assignments,IT
+Computers in lab 2 are extremely slow and freeze often,IT
+Keyboard on the library desktop is missing several keys,IT
+Mouse not working on computer 7 in the IT lab,IT
+Monitor flickers and goes black on the corner workstation,IT
+Python is not installed on the programming lab machines,IT
+Cannot access shared network drive from the department PCs,IT
+Wireless network disconnects during online quizzes,IT
+The guest wifi password does not work,IT
+My university email is not receiving any messages,IT
+Two factor authentication codes never arrive on my phone,IT
+The online library catalogue website is down,IT
+Software update stuck at 30 percent on all lab computers,IT
+Scanner in the computer room is not detected by the PC,IT
+DNS errors when opening any website on campus network,IT
+Router in the hostel common room has red blinking lights,IT
+Wi-Fi works on phones but not on laptops in lecture hall 5,IT
+Cannot install required software because admin rights are blocked,IT
+Antivirus popup is blocking all browsers on the lab computers,IT
+Video calls keep freezing because the network is congested,IT
+The student ID card reader at the computer lab door rejects my card,IT
+Password reset link from IT helpdesk has expired immediately,IT
+Online fee payment page shows a server error,IT
+Lab computers lost all saved user profiles after the restart,IT
+Internet completely down in the whole hostel since last night,IT
+The coding lab server is unreachable,IT
+Moodle shows a 500 error when submitting homework,IT
+Printing credits not updated after topping up,IT
+Laptop charging station kiosk screen is frozen,IT
+Bluetooth and wifi adapter missing on the library loan laptops,IT
+Network keeps assigning no IP address to my device,IT
+The wifi in the sports complex never connects,IT
+Thin client terminals in the library show connection refused,IT
+Webcam on the lab computer is not detected for proctored exam,IT
+Cannot sign in to the campus computers with my student ID,IT
+Plagiarism checker tool not loading on the portal,IT
+Wi-Fi speed drops to almost nothing in the evening,IT
+Desktop in the postgraduate room makes a loud fan noise and shuts down,IT
+Library self checkout computer is not responding,IT
+Access point in seminar room 3 seems to be switched off,IT
+The coding lab machines have no internet browser installed,IT
+Class recordings are not uploading to the video portal,IT
+Network printer prints blank pages,IT
+Hostel wifi blocks every website except the university page,IT
+Laptops in the loan cart will not connect to the network,IT
+Timetable website shows the wrong schedule for everyone,IT
+Unable to download course material because of authentication error,IT
+The projector in room 204 will not turn on,Classroom
+Projector image is blurry and yellow in lecture hall A,Classroom
+HDMI cable at the lecturer desk is broken,Classroom
+No sound from the speakers in the main lecture theatre,Classroom
+The microphone in hall B keeps cutting out during lectures,Classroom
+Whiteboard markers are all dried out in room 110,Classroom
+Smart board touch screen is not responding,Classroom
+Several chairs in classroom 12 are broken,Classroom
+Desks in room 305 are wobbly and one has collapsed,Classroom
+Projector screen is stuck and will not roll down,Classroom
+The blinds in the seminar room are broken so the projection is invisible,Classroom
+Clock in the exam hall is showing the wrong time,Classroom
+Lecture capture camera in hall C is pointing at the wall,Classroom
+Document camera on the teaching podium does not work,Classroom
+Not enough seats in room 201 for the class size,Classroom
+Whiteboard is stained and cannot be wiped clean,Classroom
+The chalkboard in room 9 has a large crack,Classroom
+Remote control for the projector is missing,Classroom
+Lecturer podium computer has no display output to projector,Classroom
+Classroom speakers make a loud buzzing noise,Classroom
+VGA adapter for the projector has gone missing again,Classroom
+Writing pads on the auditorium seats are broken,Classroom
+Projector lamp is flickering throughout the lecture,Classroom
+Seats in the back rows of the auditorium are torn,Classroom
+The wireless presenter clicker in hall D has dead batteries,Classroom
+Interactive display in tutorial room 4 shows no signal,Classroom
+Audio from the laptop does not come through the room speakers,Classroom
+The projector overheats and shuts down after twenty minutes,Classroom
+Classroom has no dustbin and litter piles up,Classroom
+Notice board in the lecture block has fallen off the wall,Classroom
+Lapel mic battery is always flat in room 101,Classroom
+Classroom is booked twice on the timetable and two classes turned up,Classroom
+Large tables in the design studio are scratched and uneven,Classroom
+Projector colours are completely wrong everything looks green,Classroom
+The motorised screen in the auditorium only goes halfway down,Classroom
+Stage lighting in the lecture theatre does not dim,Classroom
+Teaching room has no whiteboard eraser,Classroom
+Several desks in the exam hall have graffiti and sharp edges,Classroom
+The left speaker in seminar room 2 is dead,Classroom
+Video conferencing unit in the boardroom classroom shows no picture,Classroom
+Hearing loop in lecture hall E is not working,Classroom
+Lecturer cannot connect a MacBook to the projector,Classroom
+Projector fan is so loud nobody can hear the lecture,Classroom
+Flip chart stand in the tutorial room is broken,Classroom
+The seminar room tables are arranged wrongly and are bolted down,Classroom
+Classroom window curtains are torn and let in glare on the screen,Classroom
+Room 220 projector shows a lamp replacement warning,Classroom
+Footrest bar under the front row seats is loose,Classroom
+Glass board in the innovation room is cracked,Classroom
+The amplifier in the main hall keeps switching off,Classroom
+Left half of the projected image is cut off,Classroom
+The touch panel to control the room AV is blank,Classroom
+Ceiling mounted projector is hanging at an angle,Classroom
+Pin board in the art classroom is falling apart,Classroom
+Room 15 has only three working chairs,Classroom
+No pens or markers provided for the whiteboard in lab theory room,Classroom
+Lecture recording system did not record yesterday's class,Classroom
+Height adjustable desk in the accessible classroom is stuck,Classroom
+Audio feedback squeal from the microphone in hall F,Classroom
+Projector in the seminar room displays upside down,Classroom
+Tablet arm chairs in room 18 have loose screws,Classroom
+Screen in the lecture hall has a large tear across the middle,Classroom
+The tap in the ground floor washroom is leaking,Maintenance
+Water is dripping from the ceiling in the corridor,Maintenance
+Toilet is blocked in the men's restroom on level 2,Maintenance
+Lights in the stairwell are not working,Maintenance
+Air conditioning in the library is blowing hot air,Maintenance
+Heating is broken in hostel block A and rooms are freezing,Maintenance
+The lift in the admin building is stuck between floors,Maintenance
+Elevator makes a grinding noise and jerks,Maintenance
+Fire exit door will not close properly,Maintenance
+Broken window in the cafeteria,Maintenance
+Power socket near my desk is sparking,Maintenance
+Several power outlets in the study hall have no electricity,Maintenance
+Ceiling fan in room 7 wobbles dangerously,Maintenance
+Tube light in the corridor keeps flickering,Maintenance
+There is mould growing on the bathroom wall,Maintenance
+Drinking water cooler is leaking onto the floor,Maintenance
+Water fountain on the second floor has no water,Maintenance
+Cockroaches seen in the hostel kitchen,Maintenance
+Rats spotted near the canteen bins,Maintenance
+Shower has no hot water in the girls hostel,Maintenance
+Door handle of room 112 has come off,Maintenance
+Main entrance automatic door is stuck open,Maintenance
+Pipe burst in the basement and water is spreading,Maintenance
+The roof leaks into the sports hall whenever it rains,Maintenance
+Washroom floor is flooded and slippery,Maintenance
+Paint is peeling off the walls in the corridor,Maintenance
+Floor tiles are cracked and loose near the stairs,Maintenance
+Handrail on the staircase is loose,Maintenance
+Smell of gas near the canteen kitchen,Maintenance
+Sewage smell coming from the drains outside block D,Maintenance
+Street lights on the path to the hostel are off,Maintenance
+Window in my hostel room will not lock,Maintenance
+Bathroom sink is clogged and will not drain,Maintenance
+Exhaust fan in the toilet is not working,Maintenance
+AC unit in room 302 is leaking water onto desks,Maintenance
+Garbage has not been collected for three days,Maintenance
+Corridor is very dirty and has not been cleaned,Maintenance
+Power cut in the east wing since this morning,Maintenance
+Circuit breaker keeps tripping in the hostel,Maintenance
+Wasp nest above the library entrance,Maintenance
+Bench outside the cafeteria is broken,Maintenance
+Fire extinguisher on floor 3 is missing,Maintenance
+Smoke detector keeps beeping in the hallway,Maintenance
+Toilet flush is broken in the staff washroom,Maintenance
+Hand dryer in the restroom is dead,Maintenance
+Soap dispensers are empty in all washrooms,Maintenance
+Wheelchair ramp at the side entrance is cracked,Maintenance
+Ceiling tile has fallen in the reading room,Maintenance
+Water heater in the hostel bathroom is making loud bangs,Maintenance
+Light switch in the common room gives an electric shock,Maintenance
+The building is too cold because the radiators are off,Maintenance
+Hostel room ceiling has a damp patch that keeps growing,Maintenance
+Parking lot barrier gate is stuck down,Maintenance
+Broken glass on the walkway near the library,Maintenance
+Pigeons are nesting inside the stairwell,Maintenance
+Lock on the toilet cubicle door is broken,Maintenance
+Manhole cover on the main road is missing,Maintenance
+Leaking tap in the hostel kitchen wastes water all day,Maintenance
+Bulbs in the gym changing room have blown,Maintenance
+Tree branch fell and is blocking the footpath,Maintenance
+The lift buttons on floor 4 do not respond,Maintenance
+Water tank overflow is flooding the courtyard,Maintenance
+Air conditioner makes a loud rattling noise all night,Maintenance
+Doors to the lecture block squeak and slam shut,Maintenance
+Termites damaging the wooden doors in the old block,Maintenance
+Drain outside the canteen is overflowing,Maintenance
+No running water in the entire hostel today,Maintenance
+Emergency exit sign light is off,Maintenance
+Bed frame in my hostel room is broken,Maintenance
+Wardrobe door in my room has come off its hinges,Maintenance
+The microscope in biology lab 1 has a cracked eyepiece,Lab Equipment
+Centrifuge makes a loud banging noise when spinning,Lab Equipment
+Fume hood alarm keeps going off in the chemistry lab,Lab Equipment
+Fume hood fan is not extracting fumes,Lab Equipment
+Oscilloscope in the electronics lab shows no trace,Lab Equipment
+Digital balance gives different readings every time,Lab Equipment
+Spectrophotometer will not calibrate,Lab Equipment
+Bunsen burner gas valve is leaking,Lab Equipment
+Incubator temperature is fluctuating wildly,Lab Equipment
+Autoclave door seal is broken,Lab Equipment
+pH meter probe is damaged and reads zero,Lab Equipment
+The 3D printer in the maker lab keeps jamming filament,Lab Equipment
+Signal generator output is distorted,Lab Equipment
+Multimeters in the physics lab have dead batteries and broken leads,Lab Equipment
+Soldering irons in the electronics lab do not heat up,Lab Equipment
+Lab refrigerator for samples is not cooling,Lab Equipment
+Eyewash station in the chemistry lab has no water pressure,Lab Equipment
+Safety shower in the lab is leaking constantly,Lab Equipment
+Water bath thermostat is stuck at maximum,Lab Equipment
+Hot plate stirrer does not stir anymore,Lab Equipment
+Microscope light bulb has blown in lab 3,Lab Equipment
+Pipettes are out of calibration and dispense wrong volumes,Lab Equipment
+The PCR machine shows an error code at startup,Lab Equipment
+Laser cutter in the workshop will not fire,Lab Equipment
+Lathe machine in the mechanical workshop vibrates badly,Lab Equipment
+Drill press chuck is loose in the workshop,Lab Equipment
+Power supply unit in the circuits lab gives no voltage,Lab Equipment
+Breadboards in the electronics lab have broken contacts,Lab Equipment
+Distillation apparatus has a cracked condenser,Lab Equipment
+Glassware cabinet is full of chipped beakers,Lab Equipment
+Gas chromatograph is not detecting any peaks,Lab Equipment
+Vacuum pump in the physics lab is leaking oil,Lab Equipment
+Microscope stage is stuck and will not focus,Lab Equipment
+Lab thermometer readings are clearly wrong,Lab Equipment
+Robot arm in the robotics lab does not respond to commands,Lab Equipment
+Arduino kits in the lab are missing components,Lab Equipment
+Weighing scale in the pharmacy lab is not level and drifts,Lab Equipment
+Freezer at minus eighty is alarming and warming up,Lab Equipment
+Biosafety cabinet airflow alarm is sounding,Lab Equipment
+Optical bench lenses are scratched in the physics lab,Lab Equipment
+Spectrometer in the optics lab has a misaligned grating,Lab Equipment
+Universal testing machine in the materials lab shows load errors,Lab Equipment
+Wind tunnel fan in the aero lab will not start,Lab Equipment
+The magnetic stirrer bars are all missing,Lab Equipment
+Electrophoresis power pack sparks when switched on,Lab Equipment
+Lab oven does not reach the set temperature,Lab Equipment
+Conductivity meter gives error messages,Lab Equipment
+The shaker incubator stopped shaking overnight,Lab Equipment
+Rotary evaporator vacuum seal is broken,Lab Equipment
+Function generator knob has snapped off,Lab Equipment
+Stereo microscope has a broken zoom knob,Lab Equipment
+Dissection kits in the zoology lab are rusty,Lab Equipment
+Gas cylinder regulator in the chemistry lab is hissing,Lab Equipment
+CNC machine in the workshop stops halfway through jobs,Lab Equipment
+Logic analyser probes are missing from the digital lab,Lab Equipment
+Lab microscope camera does not capture images,Lab Equipment
+Titration burettes are leaking from the stopcock,Lab Equipment
+Spectrophotometer cuvette holder is jammed,Lab Equipment
+Strain gauge setup in the civil lab gives no readings,Lab Equipment
+Lab emergency gas shutoff valve is stiff and will not turn,Lab Equipment
+Desiccator lid is cracked and no longer seals,Lab Equipment
+Sonicator in the nano lab is not vibrating,Lab Equipment
+Bench power supplies show wrong current readings,Lab Equipment
+Telescope in the astronomy lab has a broken mount,Lab Equipment
+Flow meter in the fluids lab is stuck at zero,Lab Equipment
+The ultrasonic cleaner in the dental lab leaks water,Lab Equipment
+Heat exchanger rig in the thermal lab is not heating,Lab Equipment
+Laminar flow hood UV lamp is not working,Lab Equipment
+Lab colorimeter screen is blank,Lab Equipment
+Pressure gauge on the hydraulic bench is cracked,Lab Equipment
+Microtome blade holder is loose in the histology lab,Lab Equipment
+Lab grade water purifier shows filter failure,Lab Equipment
+Light bulbs in the library toilets have blown,Maintenance
+No electricity in the sockets of the hostel study room,Maintenance
+The main door of the admin block squeaks and will not latch,Maintenance
+Corridor lights in the lecture block stay off at night,Maintenance
+Air conditioning not working in lecture hall 3 and it is very hot,Maintenance
+Radiator in the seminar room is leaking water,Maintenance
+Classroom ceiling is leaking onto the desks when it rains,Maintenance
+Window glass in room 104 is cracked and letting in rain,Maintenance
+Cleaning staff have not mopped the corridor for a week,Maintenance
+Electric wiring hanging loose from the ceiling in the canteen,Maintenance
+Staircase to the second floor has a broken step,Maintenance
+Fridge in the hostel pantry is leaking water everywhere,Maintenance
+Mosquitoes breeding in stagnant water behind the hostel,Maintenance
+Hostel room door lock is jammed and I am locked out,Maintenance
+Plug points in the reading room are loose and spark,Maintenance
+Moodle keeps logging me out before I can submit,IT
+Website for course registration throws an error page,IT
+Wifi router in the hostel lounge keeps restarting,IT
+Internet modem in block B shows no signal light,IT
+Cannot reset my portal password because the page is broken,IT
+Laptop cannot find any wireless network in the gym,IT
+Library search website returns no results for anything,IT
+Student email shows mailbox full even though it is empty,IT
+The online attendance system is not marking my attendance,IT
+Computer lab login server is down so nobody can sign in,IT
+Teams and Zoom will not install on the lab machines,IT
+Network cable in the computer lab is cut,IT
+Projector in the lecture theatre keeps losing the HDMI signal,Classroom
+No working speakers or microphone in seminar room 6,Classroom
+Benches in the tutorial room are broken and splintered,Classroom
+Whiteboard in room 330 has come loose from the wall,Classroom
+Lecture hall clicker and laser pointer are missing,Classroom
+Classroom display screen is cracked,Classroom
+Projector remote in room 12 does not respond,Classroom
+Chairs in the exam hall are uneven and rock back and forth,Classroom
+Smart TV in the tutorial room has no input from the laptop,Classroom
+Lectern microphone is too quiet to hear from the back,Classroom
+Lab balance in the chemistry lab will not tare,Lab Equipment
+Microscopes in the pathology lab have dirty objectives,Lab Equipment
+Lab hot air oven thermostat is broken,Lab Equipment
+Physics lab galvanometer needle is stuck,Lab Equipment
+Lab gas tap at bench 4 does not shut off fully,Lab Equipment
