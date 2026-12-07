@@ -26,7 +26,7 @@ CREATE TABLE users (
 -- Places on campus. A report points at a building, plus free-text room/spot.
 CREATE TABLE buildings (
     id    INTEGER PRIMARY KEY AUTOINCREMENT,
-    code  TEXT NOT NULL UNIQUE,                    -- short code, e.g. 'LIB'
+    code  TEXT NOT NULL UNIQUE,                    -- short code, e.g. 'AI'
     name  TEXT NOT NULL
 );
 

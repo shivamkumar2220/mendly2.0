@@ -22,14 +22,14 @@ def dashboard():
     return render_template(
         "dashboard.html", reports=find_reports(filters, mine), filters=filters, **report_stats(mine),
         categories=query("SELECT name FROM categories ORDER BY name"),
-        buildings=query("SELECT id, name FROM buildings ORDER BY name"),
+        buildings=query("SELECT id, name FROM buildings ORDER BY length(code), code"),
         resolvers=staff_members() if is_resolver() else [])
 
 
 @app.route("/reports/new", methods=["GET", "POST"])
 @role_required("reporter")
 def new_report():
-    buildings = query("SELECT id, code, name FROM buildings ORDER BY name")
+    buildings = query("SELECT id, code, name FROM buildings ORDER BY length(code), code")
     if request.method == "GET":
         return render_template("new_report.html", buildings=buildings, form={},
                                duration_choices=priority.DURATION_CHOICES)
