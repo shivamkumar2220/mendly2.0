@@ -159,7 +159,9 @@ Reporters can't see each other's reports. The one deliberate exception is the "A
 python database_security/manage.py create-user --email sam@campus.edu --name "Sam Lee" --role resolver
 python database_security/manage.py create-user --email boss@campus.edu --name "Boss" --role resolver --admin
 ```
-Admins can also create accounts in the web UI under **Accounts**. Self sign-up always creates a reporter.
+Admins can also create accounts in the web UI under **Accounts**. Self sign-up always creates a reporter, and only after the email is verified: Mendly emails a 6-digit code and creates the account when it is entered.
+
+**Email setup (for verification codes):** put your SMTP details in `.env`. For Gmail, turn on 2-Step Verification, create an App Password at https://myaccount.google.com/apppasswords, then set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER=<your Gmail>` and `SMTP_PASSWORD=<the App Password>`. If these are empty, the code is printed in the server console instead.
 
 Social login (Google/GitHub) is not implemented. It's optional in the brief. If it's added, new social users should be inserted with `role='reporter'`, exactly like `/register` does.
 

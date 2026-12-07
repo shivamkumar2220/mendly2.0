@@ -36,3 +36,11 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")   # same model as CampusFix
 # Password for the demo accounts created by setup_db.py
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "mendly-demo-123")
+# Email for sign-up verification codes (SMTP). With Gmail: SMTP_HOST=smtp.gmail.com,
+# SMTP_PORT=587, SMTP_USER=your Gmail, SMTP_PASSWORD=a 16-character App Password.
+# Empty = codes are printed in the server console (fine for local testing).
+SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
+SMTP_USER = os.environ.get("SMTP_USER", "").strip()
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD", "").replace(" ", "")
+MAIL_FROM = os.environ.get("MAIL_FROM", "").strip()       # defaults to SMTP_USER

@@ -10,6 +10,7 @@ DROP TABLE IF EXISTS reports;
 DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS buildings;
 DROP TABLE IF EXISTS login_attempts;
+DROP TABLE IF EXISTS pending_signups;
 DROP TABLE IF EXISTS users;
 
 -- People who use the system. role decides what they may do.
@@ -101,4 +102,16 @@ CREATE TABLE login_attempts (
     key          TEXT PRIMARY KEY,
     failures     INTEGER NOT NULL DEFAULT 0,
     last_failure REAL    NOT NULL                  -- unix timestamp
+);
+
+-- Sign-ups waiting for their emailed code (see email_otp.py). The real row in
+-- users is created only after the code is entered. code_hash is an HMAC, never the code.
+CREATE TABLE pending_signups (
+    email         TEXT PRIMARY KEY COLLATE NOCASE,
+    name          TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    code_hash     TEXT NOT NULL,
+    expires_at    REAL NOT NULL,                   -- unix timestamp
+    attempts      INTEGER NOT NULL DEFAULT 0,      -- wrong codes so far
+    sent_at       REAL NOT NULL                    -- last email, for the resend cooldown
 );

@@ -8,6 +8,7 @@ Everything that decides WHO may do WHAT lives here:
   * role checks: login_required, role_required, admin_required
   * login throttling (slows down password guessing)
   * the login / register / logout / admin account pages
+  * email verification at sign-up (code sent by email_otp.py)
 
 backend/app.py calls init_auth(app) once, and imports the decorators.
 """
@@ -20,6 +21,7 @@ from flask import (abort, flash, g, jsonify, redirect, render_template, request,
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend.db import execute, query
+from database_security import email_otp
 from database_security.validation import clean_text
 
 # ---------------------------------------------------------------------------
@@ -115,6 +117,7 @@ def clear_failures(email: str) -> None:
 
 def init_auth(app) -> None:
     """Register the request hooks and the account pages on the app."""
+    email_otp.ensure_table()
 
     @app.before_request
     def load_user_and_check_csrf():
@@ -189,16 +192,82 @@ def init_auth(app) -> None:
             if not errors and query("SELECT 1 FROM users WHERE email = ?", (email,), one=True):
                 errors.append("An account with that email already exists.")
             if not errors:
-                uid = execute("INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, 'reporter')",
-                              (email, name, generate_password_hash(password)))
-                session.clear()
-                session.permanent = True
-                session["uid"] = uid
-                flash("Welcome to Mendly! Report your first problem below.", "ok")
-                return redirect(url_for("new_report"))
+                pending = query("SELECT sent_at FROM pending_signups WHERE email = ?", (email,), one=True)
+                wait = int(pending["sent_at"] + email_otp.RESEND_AFTER - time.time()) + 1 if pending else 0
+                if wait > 0:
+                    errors.append(f"A code was just sent to this email. Try again in {wait} seconds.")
+            if not errors:
+                # The account is created only after the emailed code is entered.
+                code = email_otp.new_code()
+                email_otp.save_pending(email, name, generate_password_hash(password), code)
+                session["pending_email"] = email
+                if email_otp.send_code(email, name, code):
+                    flash(f"We sent a 6-digit code to {email}. Enter it below to finish sign-up.", "ok")
+                else:
+                    flash("We could not send the email. Check the address or press 'Send a new code'.", "error")
+                return redirect(url_for("verify_email"))
             for e in errors:
                 flash(e, "error")
         return render_template("register.html", form=form)
+
+    @app.route("/verify-email", methods=["GET", "POST"])
+    def verify_email():
+        """Step 2 of sign-up: the emailed code turns the pending sign-up into an account."""
+        if g.user:
+            return redirect(url_for("dashboard"))
+        email = session.get("pending_email")
+        pending = email and query("SELECT * FROM pending_signups WHERE email = ?", (email,), one=True)
+        if not pending:
+            session.pop("pending_email", None)
+            flash("Your sign-up expired. Please register again.", "error")
+            return redirect(url_for("register"))
+
+        if request.method == "POST":
+            code = (request.form.get("code") or "").strip()[:12]
+            if time.time() > pending["expires_at"]:
+                flash("That code has expired. Press 'Send a new code'.", "error")
+            elif email_otp.code_matches(email, code, pending["code_hash"]):
+                if query("SELECT 1 FROM users WHERE email = ?", (email,), one=True):
+                    execute("DELETE FROM pending_signups WHERE email = ?", (email,))
+                    flash("An account with that email already exists. Please sign in.", "error")
+                    return redirect(url_for("login"))
+                uid = execute("INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, 'reporter')",
+                              (email, pending["name"], pending["password_hash"]))
+                execute("DELETE FROM pending_signups WHERE email = ?", (email,))
+                session.clear()
+                session.permanent = True
+                session["uid"] = uid
+                flash("Email verified. Welcome to Mendly! Report your first problem below.", "ok")
+                return redirect(url_for("new_report"))
+            else:
+                attempts = pending["attempts"] + 1
+                if attempts >= email_otp.MAX_ATTEMPTS:
+                    execute("DELETE FROM pending_signups WHERE email = ?", (email,))
+                    session.pop("pending_email", None)
+                    flash("Too many wrong codes. Please register again.", "error")
+                    return redirect(url_for("register"))
+                execute("UPDATE pending_signups SET attempts = ? WHERE email = ?", (attempts, email))
+                flash(f"Wrong code. {email_otp.MAX_ATTEMPTS - attempts} tries left.", "error")
+            return render_template("verify_email.html", email=email), 400
+        return render_template("verify_email.html", email=email)
+
+    @app.post("/verify-email/resend")
+    def resend_code():
+        email = session.get("pending_email")
+        pending = email and query("SELECT * FROM pending_signups WHERE email = ?", (email,), one=True)
+        if not pending:
+            return redirect(url_for("register"))
+        wait = int(pending["sent_at"] + email_otp.RESEND_AFTER - time.time()) + 1
+        if wait > 0:
+            flash(f"Please wait {wait} seconds before asking for a new code.", "error")
+        else:
+            code = email_otp.new_code()
+            email_otp.save_pending(email, pending["name"], pending["password_hash"], code)
+            if email_otp.send_code(email, pending["name"], code):
+                flash(f"A new code was sent to {email}.", "ok")
+            else:
+                flash("We could not send the email. Try again in a minute.", "error")
+        return redirect(url_for("verify_email"))
 
     @app.post("/logout")
     def logout():
