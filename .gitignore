@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 .venv/
 ml/category_model.joblib
+
+# PDFs and archives stay local
+*.pdf
+*.zip
+.zip
