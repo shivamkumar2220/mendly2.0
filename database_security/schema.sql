@@ -1,4 +1,4 @@
--- Mendly database schema (SQLite). Member 3: Database & Security.
+-- Mendly database schema (SQLite).
 -- database_security/setup_db.py runs this file, then adds the demo data.
 
 PRAGMA foreign_keys = ON;

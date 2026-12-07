@@ -45,6 +45,7 @@ To run the end-to-end test: `python deployment/test_e2e.py`.
 | Comment thread on a report | own reports | any report |
 | Live duplicate check while typing + "This affects me too" (raises urgency) | ✓ | |
 | Quick-fix assistant: semantic search over campus troubleshooting guides | ✓ | ✓ |
+| "Ask Mendly" chatbot (`/staff/chat`): ask about live reports, past fixes and guides | | ✓ |
 | "Possibly the same incident" panel on each report | | ✓ |
 | Activity log (who changed what) | ✓ | ✓ |
 | Create staff accounts (`/admin/users` or `manage.py`) | | admin only |
@@ -103,6 +104,11 @@ Students describe a problem in their own words. The question is embedded with Mi
 
 To add a guide, drop a `.txt` file in `ai_search/knowledge_base/` in the same format (`Document:`, `Category:`, `Problem:`, `Possible Causes:`, `Troubleshooting Steps:`, `Escalation:`, `Important:`) and restart the app.
 
+### 5. "Ask Mendly" staff chatbot (`/staff/chat`)
+A chat for staff only, built on the same retrieval. For every message, `ai_search/staff_chat.py` finds the **unresolved reports**, **past fixes** (staff comments on resolved reports) and **guides** that match it, and always adds a small live overview: counts by status and urgency, the 5 most urgent unresolved reports, and what's assigned to the person asking. Gemini answers from **only** that, with the last 3 questions and answers so follow-ups like "who is working on it?" work. Report numbers in the answer (`#12`) link to the report, and each answer lists the sources it was built from. Without a Gemini key, the chat still shows the matching sources.
+
+Privacy: Gemini gets report titles, descriptions, locations, status and staff names, but never reporter names, emails or passwords (checked in `deployment/test_e2e.py`). Report text is treated as data, not instructions.
+
 **Install options:** `requirements.txt` is the light core (fine for Vercel). `pip install -r requirements-ai.txt` adds MiniLM + FAISS for semantic search; the model (~90 MB) downloads once on first run. Without them, search uses TF-IDF with a synonym list (wifi = Wi-Fi = internet…), which answered 20/20 test questions correctly and rejected 6/6 off-topic ones.
 
 ---
@@ -159,18 +165,18 @@ Social login (Google/GitHub) is not implemented. It's optional in the brief. If 
 
 ---
 
-## Project layout (one folder per team member)
+## Project layout
 ```
-start.py              one-command startup                          Member 6
-requirements.txt, .env.example, .gitignore, .dockerignore           Member 6
-backend/              app.py routes + API, db.py, config.py        Member 1  Backend & API
-frontend/             templates/, static/ (css, js, logo)          Member 2  Frontend & UI/UX
-database_security/    schema.sql, setup_db.py, auth.py,            Member 3  Database & Security
+start.py              one-command startup
+requirements.txt, .env.example, .gitignore, .dockerignore
+backend/              app.py routes + API, db.py, config.py
+frontend/             templates/, static/ (css, js, logo)
+database_security/    schema.sql, setup_db.py, auth.py,
                       validation.py, manage.py
-ml/                   classifier, train, evaluate, priority, data/ Member 4  ML: Classification & Urgency
-ai_search/            embeddings, incidents, assistant,            Member 5  AI: Semantic Search
+ml/                   classifier, train, evaluate, priority, data/
+ai_search/            embeddings, incidents, assistant,
                       knowledge_base/
-deployment/           test_e2e.py, serve.py, Dockerfile            Member 6  Integration & Deployment
+deployment/           test_e2e.py, serve.py, Dockerfile
 instance/             the SQLite database (created at startup, git-ignored)
 ```
 Each folder has its own README listing its files.

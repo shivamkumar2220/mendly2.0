@@ -1,4 +1,4 @@
-# Mendly container image (Member 6: Integration & Deployment)
+# Mendly container image
 #
 # Build from the PROJECT folder (not this one):
 #     docker build -f deployment/Dockerfile -t mendly .

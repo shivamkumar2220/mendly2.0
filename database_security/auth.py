@@ -1,5 +1,5 @@
 """
-Accounts and security (Member 3: Database & Security).
+Accounts and security.
 
 Everything that decides WHO may do WHAT lives here:
   * loading the logged-in user from the signed session cookie

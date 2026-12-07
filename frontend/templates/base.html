@@ -31,10 +31,16 @@
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Report a problem
         </a>
         {% endif %}
+        {% if user.role == 'resolver' %}
         <a href="{{ url_for('quick_fix') }}" class="{{ 'active' if request.endpoint == 'quick_fix' }}">
           <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
-          Quick fixes
+          Solutions
         </a>
+        <a href="{{ url_for('staff_chat_page') }}" class="{{ 'active' if request.endpoint == 'staff_chat_page' }}">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          Ask Mendly
+        </a>
+        {% endif %}
         {% if user.is_admin %}
         <a href="{{ url_for('admin_users') }}" class="{{ 'active' if request.endpoint == 'admin_users' }}">
           <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>

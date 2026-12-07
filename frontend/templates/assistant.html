@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Quick-fix assistant{% endblock %}
+{% block title %}Solutions{% endblock %}
 {% macro guide_card(g) %}
 <article class="panel glass guide">
   <div class="guide-head">
@@ -26,9 +26,9 @@
 {% block content %}
 <header class="page-head">
   <div>
-    <p class="eyebrow">Self-help</p>
-    <h1>Quick-fix assistant</h1>
-    <p class="muted">Describe the problem in your own words. We'll find the matching campus guide.</p>
+    <p class="eyebrow">Staff only</p>
+    <h1>Solutions assistant</h1>
+    <p class="muted">Describe the problem in your own words. We'll find the matching campus guide and how similar reports were fixed before.</p>
   </div>
 </header>
 
@@ -42,12 +42,13 @@
   {% if result.ai_answer %}
   <section class="panel glass ai-answer">
     <div class="guide-head">
-      <div><p class="eyebrow">AI answer</p><h2>Here's what to try</h2></div>
+      <div><p class="eyebrow">AI suggestions</p><h2>Things you could try</h2></div>
       <span class="match mono">Gemini</span>
     </div>
     {# Escaped by Jinja like all user/AI text; pre-wrap keeps Gemini's line breaks #}
     <p class="prewrap">{{ result.ai_answer }}</p>
-    <p class="muted small">Written by Gemini using only the campus guide{{ 's' if result.guides|length > 1 }} below.</p>
+    <p class="muted small">Written by Gemini using only the campus guide{{ 's' if result.guides|length > 1 }} below.
+      These are suggestions: use your own judgment, and escalate anything risky to the right team.</p>
   </section>
   {% endif %}
   {% if result.found %}
@@ -58,11 +59,28 @@
       <p>Sorry, there isn't a campus guide for that yet.</p>
     </section>
   {% endif %}
-  {% if user.role == 'reporter' %}
-  <section class="panel glass still-broken">
-    <p><strong>Still broken?</strong> Report it and the maintenance team will take it from here.</p>
-    <a class="btn btn-primary" href="{{ url_for('new_report') }}">Report a problem</a>
-  </section>
+  <h2 class="sources-head">Fixed before</h2>
+  {% if past %}
+    <div class="guides">
+    {% for p in past %}
+      <article class="panel glass guide">
+        <div class="guide-head">
+          <div>
+            <p class="eyebrow">{{ p.category }} · {{ p.building }}, {{ p.room }}</p>
+            <h2><a href="{{ url_for('report_detail', rid=p.id) }}">#{{ p.id }} {{ p.title }}</a></h2>
+          </div>
+          <span class="match mono" title="Semantic similarity between your question and this report">{{ (p.similarity * 100)|round|int }}% match</span>
+        </div>
+        <h3>How staff fixed it</h3>
+        <ul class="fix-steps">{% for f in p.fixes %}<li>{{ f }}</li>{% endfor %}</ul>
+        <p class="muted small">Resolved {{ p.updated_at|shortdate }}</p>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <section class="panel glass empty">
+      <p>No resolved report with staff notes matches this yet.</p>
+    </section>
   {% endif %}
   <p class="muted small center">Guides found by {{ 'semantic search (MiniLM embeddings + FAISS)' if result.backend == 'minilm' else 'keyword search (TF-IDF)' }}.
     {% if result.ai_answer %}The answer above is written by Gemini from those guides only.

@@ -1,5 +1,5 @@
 """
-One-command start (Member 6: Integration & Deployment):   python start.py
+One-command start:   python start.py
 
 1. creates .env from .env.example (with a fresh random SECRET_KEY) if missing
 2. trains the ML model if it hasn't been trained yet

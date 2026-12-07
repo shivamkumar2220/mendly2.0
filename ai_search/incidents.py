@@ -1,5 +1,5 @@
 """
-Incident detection (Member 5: AI Semantic Search). Adapted from CampusFix incident_detection.py).
+Incident detection. Adapted from CampusFix incident_detection.py).
 
 CampusFix rule: two complaints are the same incident when they are in the same
 location AND their MiniLM cosine similarity is >= 0.5.

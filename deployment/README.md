@@ -1,4 +1,4 @@
-# deployment/ (Member 6: Integration & Deployment)
+# deployment/
 
 Also owns the root files: `start.py`, `requirements.txt`, `.env.example`, `.gitignore`, `.dockerignore`, `README.md`.
 

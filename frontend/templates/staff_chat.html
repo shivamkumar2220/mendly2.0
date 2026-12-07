@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Ask Mendly{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Staff assistant</p>
+    <h1>Ask Mendly</h1>
+    <p class="muted">A helping assistant for IT, classroom, maintenance and lab equipment issues. Describe a problem
+      and it suggests likely causes, first checks, simple steps and when to escalate. It works only from Mendly's
+      reports, past fixes and campus guides. Use its suggestions as a starting point; the decision is yours.</p>
+  </div>
+</header>
+
+<section class="panel glass chat" data-chat>
+  <div class="chat-log" id="chat-log" aria-live="polite">
+    <div class="msg bot">
+      <p class="msg-text">Hi {{ user.name.split(' ')[0] }}, tell me what you're seeing and I'll suggest some checks and
+        troubleshooting steps from past fixes and the campus guides. You know the situation best, so go with your own
+        judgment, and if something looks risky or I don't have the answer, I'll point you to the right team.</p>
+    </div>
+  </div>
+
+  <div class="chat-suggest" id="chat-suggest">
+    {% for q in ["Projector shows no signal, what should I check?", "Wi-Fi keeps dropping in the library",
+                 "How did we fix hot water problems before?", "Lab centrifuge is making a loud noise",
+                 "What's assigned to me?"] %}
+      <button type="button" class="chip" data-ask="{{ q }}">{{ q }}</button>
+    {% endfor %}
+  </div>
+
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <textarea class="neu-in grow" id="chat-input" name="message" rows="1" maxlength="500" required
+              placeholder="e.g. Which critical reports are still unassigned?"></textarea>
+    <button class="btn btn-primary" id="chat-send">Send
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="chat-foot">
+    <p class="muted small">Suggestions only: check them against what you see, and never attempt electrical or internal
+      hardware repairs yourself. Gemini writes the answers from report details and staff names, never reporter names or emails.</p>
+    <button type="button" class="link-btn small" id="chat-clear">Clear chat</button>
+  </div>
+  <noscript><p class="note warn">The chat needs JavaScript. You can still use <a href="{{ url_for('quick_fix') }}">Solutions</a>.</p></noscript>
+</section>
+{% endblock %}

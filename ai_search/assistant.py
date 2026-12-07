@@ -1,5 +1,5 @@
 """
-Quick-fix assistant (Member 5: AI Semantic Search): RAG over the troubleshooting guides.
+Quick-fix assistant: RAG over the troubleshooting guides.
 (Adapted from CampusFix rag_service.py: MiniLM embeddings + FAISS index + 0.40 relevance
 threshold, then Gemini writes the answer from the guides it is given.)
 
@@ -142,23 +142,27 @@ def _doc_scores(question: str) -> dict:
     return best
 
 
-def ask(question: str, use_ai: bool = True) -> dict:
-    """
-    Answer a student's question from the guides.
-    Returns {"found", "guides": [doc + "score"], "backend", "ai_answer", "ai_error"}.
-    """
+def retrieve(question: str, limit: int = 2) -> list:
+    """Retrieval step only: the best guides above the relevance bar, each with its full "text" and "score"."""
     _build_index()
     scores = _doc_scores(question)
     bar = SIMILARITY_THRESHOLD if embeddings.backend() == "minilm" else TFIDF_THRESHOLD
     ranked = sorted(scores.items(), key=lambda x: -x[1])
-    guides = [{**_docs[d], "score": round(s, 3)} for d, s in ranked if s >= bar][:2]
-    for g in guides:
-        g.pop("text", None)
+    return [{**_docs[d], "score": round(s, 3)} for d, s in ranked if s >= bar][:limit]
+
+
+def ask(question: str, use_ai: bool = True) -> dict:
+    """
+    Answer a question from the guides.
+    Returns {"found", "guides": [doc + "score"], "backend", "ai_answer", "ai_error"}.
+    """
+    found = retrieve(question)
+    guides = [{k: v for k, v in g.items() if k != "text"} for g in found]
 
     result = {"found": bool(guides), "guides": guides, "backend": embeddings.backend(),
               "ai_answer": None, "ai_error": None}
     if use_ai and gemini.enabled() and guides:
         # Generation step: Gemini answers using only the retrieved guides
-        context = "\n\n".join([_docs[d]["text"].strip() for d, s in ranked if s >= bar][:2])
+        context = "\n\n".join(g["text"].strip() for g in found)
         result["ai_answer"], result["ai_error"] = gemini.answer(question, context)
     return result

@@ -1,5 +1,5 @@
 """
-Server-side input validation (Member 3: Database & Security).
+Server-side input validation.
 
 Never trust the browser: lengths, allowed values and number ranges are all
 checked here, and checked again by the CHECK constraints in schema.sql.

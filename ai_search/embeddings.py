@@ -1,5 +1,5 @@
 """
-Sentence embeddings (Member 5: AI Semantic Search), shared by incident detection and the quick-fix assistant.
+Sentence embeddings, shared by incident detection and the quick-fix assistant.
 
 Uses the same model as CampusFix: sentence-transformers "all-MiniLM-L6-v2".
 It turns a sentence into a 384-number vector; sentences with similar meaning get

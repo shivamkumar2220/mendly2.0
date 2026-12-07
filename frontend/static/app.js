@@ -143,3 +143,123 @@ if (building) {
   form.elements.description.addEventListener("input", debounced);
   loadSimilar();
 }
+
+// --- Staff chatbot (Ask Mendly): RAG answers from /api/staff/chat --------
+// Everything is added with textContent / DOM nodes, never innerHTML, so report text
+// and AI answers can't inject HTML. The chat is kept in sessionStorage so a reload
+// doesn't lose it (best effort: private windows may block storage).
+const chat = document.querySelector("[data-chat]");
+if (chat) {
+  const log = document.getElementById("chat-log");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const send = document.getElementById("chat-send");
+  const suggest = document.getElementById("chat-suggest");
+  const KEY = "mendly-staff-chat";
+  let history = [];
+  try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch { history = []; }
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch { /* ignore */ } };
+
+  // "#12" in an answer becomes a link to report 12
+  function linkify(el, text) {
+    text.split(/(#\d+)/).forEach((part) => {
+      if (/^#\d+$/.test(part)) {
+        const a = document.createElement("a");
+        a.href = `/reports/${part.slice(1)}`;
+        a.textContent = part;
+        el.append(a);
+      } else {
+        el.append(document.createTextNode(part));
+      }
+    });
+  }
+
+  function addMessage(role, text, extra = {}) {
+    const msg = document.createElement("div");
+    msg.className = `msg ${role === "user" ? "me" : "bot"}${extra.error ? " error" : ""}`;
+    const p = document.createElement("p");
+    p.className = "msg-text";
+    if (role === "user") p.textContent = text; else linkify(p, text);
+    msg.append(p);
+
+    if (extra.sources && extra.sources.length) {
+      const label = { report: "Open report", fix: "Past fix", guide: "Guide" };
+      const list = document.createElement("ul");
+      list.className = "msg-sources";
+      extra.sources.forEach((s) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = s.url;
+        const kind = document.createElement("span");
+        kind.className = `src-kind src-${s.kind}`;
+        kind.textContent = label[s.kind] || s.kind;
+        const title = document.createElement("strong");
+        title.textContent = s.id ? `#${s.id} ${s.title}` : s.title;
+        const meta = document.createElement("small");
+        meta.textContent = [s.meta, `${Math.round(s.score * 100)}% match`].filter(Boolean).join(" · ");
+        a.append(kind, title, meta);
+        if (s.note) {
+          const note = document.createElement("em");
+          note.textContent = s.note;
+          a.append(note);
+        }
+        li.append(a);
+        list.append(li);
+      });
+      msg.append(list);
+    }
+    log.append(msg);
+    log.scrollTop = log.scrollHeight;
+    return msg;
+  }
+
+  history.forEach((t) => addMessage(t.role, t.text, { sources: t.sources }));
+  if (history.length) suggest.hidden = true;
+
+  async function ask(question) {
+    question = question.trim();
+    if (question.length < 2 || send.disabled) return;
+    suggest.hidden = true;
+    addMessage("user", question);
+    input.value = "";
+    send.disabled = true;
+    const thinking = addMessage("assistant", "Looking through reports, past fixes and guides…");
+    thinking.classList.add("thinking");
+    try {
+      const prior = history.map(({ role, text }) => ({ role, text }));
+      const data = await postJSON("/api/staff/chat", { message: question, history: prior });
+      thinking.remove();
+      let text = data.answer;
+      if (!text) {
+        text = data.sources.length
+          ? `The AI answer isn't available right now (${data.ai_error || "no answer"}). These are the closest matches:`
+          : `The AI answer isn't available right now (${data.ai_error || "no answer"}), and nothing in Mendly matched that question.`;
+      }
+      addMessage("assistant", text, { sources: data.sources, error: !data.answer });
+      history.push({ role: "user", text: question }, { role: "assistant", text, sources: data.sources });
+      save();
+    } catch (err) {
+      thinking.remove();
+      addMessage("assistant", err.message, { error: true });
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
+  input.addEventListener("keydown", (e) => {          // Enter sends, Shift+Enter adds a line
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input.value); }
+  });
+  suggest.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-ask]");
+    if (btn) ask(btn.dataset.ask);
+  });
+  document.getElementById("chat-clear").addEventListener("click", () => {
+    history = [];
+    save();
+    log.querySelectorAll(".msg:not(:first-child)").forEach((m) => m.remove());
+    suggest.hidden = false;
+    input.focus();
+  });
+}

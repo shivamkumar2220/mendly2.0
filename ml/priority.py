@@ -1,5 +1,5 @@
 """
-Rule-based urgency scoring (Member 4: ML). Adapted from CampusFix priority_engine.py).
+Rule-based urgency scoring. Adapted from CampusFix priority_engine.py).
 
 Each impact answer earns points; the total maps to a level. The numbers are the
 CampusFix ones. They're all in the tables below, so retuning means editing numbers here.

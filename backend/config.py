@@ -1,5 +1,5 @@
 """
-Settings (Member 1: Backend & API), read from environment variables (or a local .env file).
+Settings, read from environment variables (or a local .env file).
 Secrets never live in the code. Copy .env.example to .env and edit it.
 """
 import os

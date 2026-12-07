@@ -1,5 +1,5 @@
 """
-Database helpers (Member 1: Backend & API). Every query in the app uses "?" placeholders so user input is
+Database helpers. Every query in the app uses "?" placeholders so user input is
 always passed as a parameter and never pasted into SQL text (no SQL injection).
 """
 import sqlite3

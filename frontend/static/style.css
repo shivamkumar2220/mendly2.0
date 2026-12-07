@@ -527,6 +527,57 @@ fieldset.impact legend { padding: 4px 12px; font-weight: 700; color: var(--maroo
   background: var(--maroon); transform: rotate(-2deg);
 }
 
+/* ---- Staff chatbot (Ask Mendly) --------------------------------------- */
+.chat { display: grid; gap: 14px; padding: 20px; max-width: 980px; }
+.chat-log {
+  display: flex; flex-direction: column; gap: 12px; min-height: 260px; max-height: min(62vh, 640px);
+  overflow-y: auto; padding: 6px 4px 6px 0; scroll-behavior: smooth;
+}
+.msg { max-width: min(760px, 88%); display: grid; gap: 10px; }
+.msg-text {
+  margin: 0; padding: 12px 16px; border-radius: 18px; white-space: pre-wrap; overflow-wrap: anywhere;
+  line-height: 1.55; font-size: 0.93rem;
+}
+.msg.bot { align-self: flex-start; }
+.msg.bot .msg-text { background: var(--surface-2); border: 1px solid var(--line); border-top-left-radius: 6px; }
+.msg.bot .msg-text a { font-weight: 700; }
+.msg.me { align-self: flex-end; }
+.msg.me .msg-text { background: linear-gradient(160deg, var(--maroon-600), var(--maroon-700)); color: #fff; border-top-right-radius: 6px; }
+.msg.error .msg-text { background: #fff5e8; border-color: #f6d6ad; color: #8a4a0c; }
+.msg.thinking .msg-text { color: var(--muted); font-style: italic; }
+.msg-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.msg-sources a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: center;
+  padding: 9px 12px; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); color: var(--text);
+  font-size: 0.84rem;
+}
+.msg-sources a:hover { border-color: var(--line-strong); text-decoration: none; box-shadow: var(--shadow-sm, 0 4px 12px -8px rgba(0,0,0,.3)); }
+.msg-sources strong { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.msg-sources small, .msg-sources em { grid-column: 2; color: var(--muted); font-size: 0.76rem; }
+.msg-sources em { font-style: normal; color: #1e6b41; }
+.src-kind { grid-row: span 3; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 999px; white-space: nowrap; align-self: start; }
+.src-report { background: #fdecee; color: var(--maroon); }
+.src-fix { background: #e9f6ef; color: #1e6b41; }
+.src-guide { background: var(--gold-soft); color: #7a5410; }
+.chat-suggest { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-suggest[hidden] { display: none; }
+.chat-suggest .chip { cursor: pointer; font-family: var(--font); font-size: 0.82rem; padding: 7px 14px; }
+.chat-suggest .chip:hover { background: var(--gold-soft); }
+.chat-form { display: flex; gap: 10px; align-items: flex-end; }
+.chat-form textarea { resize: none; min-height: 48px; max-height: 160px; padding: 13px 16px; border-radius: var(--r-md); font: inherit; }
+.chat-form .btn { flex: none; }
+.chat-form .btn svg { width: 18px; height: 18px; }
+.chat-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.chat-foot p { margin: 0; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--maroon); font: 600 0.82rem var(--font); cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .chat { padding: 14px; }
+  .msg { max-width: 100%; }
+  .chat-form { flex-direction: column; align-items: stretch; }
+}
+
 /* ---- Flash messages and toast ---------------------------------------- */
 .flashes { display: grid; gap: 8px; width: min(100%, 720px); }
 .auth-card .flashes { width: 100%; }

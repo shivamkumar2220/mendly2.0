@@ -1,5 +1,5 @@
 """
-Production server (Member 6: Integration & Deployment).
+Production server.
 
 `python start.py` uses Flask's development server, which is fine on a laptop.
 For a real deployment, use waitress (a production WSGI server that also runs on Windows):

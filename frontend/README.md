@@ -1,4 +1,4 @@
-# frontend/ (Member 2: Frontend & UI/UX)
+# frontend/
 
 | Path | What it does |
 |---|---|

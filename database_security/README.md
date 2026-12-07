@@ -1,4 +1,4 @@
-# database_security/ (Member 3: Database & Security)
+# database_security/
 
 | File | What it does |
 |---|---|

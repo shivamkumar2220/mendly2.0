@@ -1,5 +1,5 @@
 """
-Category classifier (Member 4: ML). Adapted from CampusFix main.py / app.py /predict).
+Category classifier. Adapted from CampusFix main.py / app.py /predict).
 
 CampusFix trained   TfidfVectorizer -> LogisticRegression   on 200 labelled complaints.
 Mendly keeps that idea and that dataset (data/campusfix_complaints.csv), adds a second

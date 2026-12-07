@@ -164,16 +164,16 @@ Phir browser mein kholo: **http://127.0.0.1:5000**
 
 ---
 
-## Kaun kya sambhalta hai
+## Kaunsa folder kya karta hai
 
-| Folder | Member | Kaam |
-|---|---|---|
-| `backend/` | 1 | Routes, dashboard, API |
-| `frontend/` | 2 | Design, pages, JavaScript |
-| `database_security/` | 3 | Tables, login, security, validation |
-| `ml/` | 4 | Category model + urgency scoring |
-| `ai_search/` | 5 | Duplicate check + quick fixes |
-| `deployment/` | 6 | Testing, server, Docker, GitHub |
+| Folder | Kaam |
+|---|---|
+| `backend/` | Routes, dashboard, API |
+| `frontend/` | Design, pages, JavaScript |
+| `database_security/` | Tables, login, security, validation |
+| `ml/` | Category model + urgency scoring |
+| `ai_search/` | Duplicate check + quick fixes |
+| `deployment/` | Testing, server, Docker, GitHub |
 
 ---
 
